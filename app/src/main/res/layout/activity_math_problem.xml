@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_navidad">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <!-- Título festivo arriba -->
+            <TextView
+                android:id="@+id/tvTituloProblema"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/mountains_of_christmas_bold"
+                android:shadowColor="#80000000"
+                android:shadowDx="2"
+                android:shadowDy="2"
+                android:shadowRadius="4"
+                android:text="🎄 Reto 1 de 5 🎄"
+                android:textColor="#FFD700"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <!-- Tarjeta blanca para que el problema se lea perfecto -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="#F5FFFFFF"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <TextView
+                        android:id="@+id/tvEnunciado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:fontFamily="@font/nunito_sans_medium"
+                        android:lineSpacingExtra="5dp"
+                        android:textColor="#222222"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        tools:text="En el club de ajedrez del colegio se apuntan 6 amigos (Ana, Bruno, Carla, Diego, Elena y Fran) para jugar un minitorneo. Las reglas dicen que todos tienen que jugar contra todos una sola vez.\n\nPregunta: ¿Cuántas partidas se jugarán en total en el torneo?" />
+
+                    <EditText
+                        android:id="@+id/etRespuesta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:background="@android:drawable/edit_text"
+                        android:hint="✍️ Escribe aquí tu respuesta..."
+                        android:inputType="text"
+                        android:padding="14dp"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+
+                    <Button
+                        android:id="@+id/btnComprobarProblema"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:backgroundTint="#1B5E20"
+                        android:text="🎁 Comprobar respuesta"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="14dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Efecto de nieve cayendo por encima de toda la pantalla -->
+    <com.example.secretmessage.mathproblems.SnowView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Explosión de confeti (invisible hasta que gana) -->
+    <com.example.secretmessage.mathproblems.ConfettiView
+        android:id="@+id/confettiView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
